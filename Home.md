@@ -1,4 +1,4 @@
-# Liste des modification par rapport au code d'origine : 
+# Liste des modifications par rapport au code d'origine : 
 
 ## Feature1-PctRcode 
 Vérifier que le .r a bien été généré par PCT en se basant sur le timestamp du `.inc` associé.
