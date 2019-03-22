@@ -8,7 +8,7 @@ Si le `.inc` n'existe pas, on considère que le fichier est à recompiler.
 Test unitaire : Test79
 
 Pour l'activer : `pctRcode="true"`
-```abl
+```xml
     <PCTCompile graphicalMode="false" destDir="build" dlcHome="${DLC}" failOnError="false" pctRcode="true">
       <fileset dir="src" includes="*.p" />
     </PCTCompile>
