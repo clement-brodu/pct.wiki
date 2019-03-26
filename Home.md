@@ -1,5 +1,6 @@
 # How to build
 
+Remove pct in the `%ANT_HOME%/lib` and execute this code : 
 ```
 REM go in PCT dir
 cd pct
