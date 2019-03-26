@@ -1,7 +1,15 @@
 # How to build
 
 ```
-ant clean classDoc jar
+REM go in PCT dir
+cd pct
+
+REM set var
+for /f %%i in ('git rev-parse HEAD') do set curr_com=%%i
+for /f %%i in ('git rev-parse --abbrev-ref HEAD') do set curr_bran=%%i
+
+REM build all
+ant -Denv.BRANCH_NAME=%curr_bran% -DGIT_COMMIT=%curr_com% clean classDoc jar
 ```
 
 # Liste des modifications par rapport au code d'origine : 
