@@ -13,6 +13,13 @@ REM build all
 ant -Denv.BRANCH_NAME=%curr_bran% -DGIT_COMMIT=%curr_com% clean classDoc jar
 ```
 
+# How to test
+
+```
+ant ant prepare-test
+ant -Duser.language=en -Duser.country=US -DDLC=/path/to/dlc -Dprofiler=true -lib dist/PCT.jar -file tests.xml test
+```
+
 # Liste des modifications par rapport au code d'origine : 
 
 ## Feature1-PctRcode 
