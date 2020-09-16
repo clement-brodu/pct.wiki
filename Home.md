@@ -16,8 +16,16 @@ ant -Denv.BRANCH_NAME=%curr_bran% -DGIT_COMMIT=%curr_com% clean classDoc jar
 # How to test
 
 ```
-ant ant prepare-test
-ant -Duser.language=en -Duser.country=US -DDLC=/path/to/dlc -Dprofiler=true -lib dist/PCT.jar -file tests.xml test
+REM go in PCT dir
+cd pct
+
+set vDLC=C:\Openedge\OE117
+set PROMSGS=%vDLC%\prolang\eng\promsgs.eng
+set ANT_OPTS=-Duser.language=en -Duser.country=US -Xmx1G -Xms512m 
+set JAVA_TOOL_OPTIONS=-Duser.language=en -Duser.country=US
+
+ant prepare-test
+ant -Duser.language=en -Duser.country=US -D"DLC=%vDLC%" -Dprofiler=true -lib dist/PCT.jar -file tests.xml test
 ```
 
 # Liste des modifications par rapport au code d'origine : 
@@ -27,7 +35,7 @@ Vérifier que le .r a bien été généré par PCT en se basant sur le timestamp
 
 Si le `.inc` n'existe pas, on considère que le fichier est à recompiler.
 
-Test unitaire : Test79
+Test unitaire : Test79specif
 
 Pour l'activer : `pctRcode="true"`
 ```xml
