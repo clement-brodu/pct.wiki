@@ -30,7 +30,7 @@ ant -Duser.language=en -Duser.country=US -D"DLC=%vDLC%" -Dprofiler=true -lib dis
 
 # Liste des modifications par rapport au code d'origine : 
 
-## Feature1-PctRcode 
+## PctRcode 
 Vérifier que le .r a bien été généré par PCT en se basant sur le timestamp du `.inc` associé.
 
 Si le `.inc` n'existe pas, on considère que le fichier est à recompiler.
@@ -43,3 +43,12 @@ Pour l'activer : `pctRcode="true"`
       <fileset dir="src" includes="*.p" />
     </PCTCompile>
 ```
+
+## Compatibilité OE10
+Rendre PCT compatible avec la version Openedge 10.2B.
+
+## Pipeline simplifié
+Création d'un pipeline de génération Jenkins simplifié.
+
+## Compilation dans un répertoire temporaire
+Compiler les classes dans un répertoire temporaire pour éviter les .r invalides lors des compilations multi threads.
