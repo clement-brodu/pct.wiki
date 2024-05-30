@@ -44,13 +44,16 @@ ant prepare-test
 ant -Duser.language=en -Duser.country=US -D"DLC=%TEST_DLC%" -DPROFILER=true -lib dist/PCT.jar -file tests.xml test
 ```
 
+To execute only some tests:
+
+- change the `include` value of `classfileset` in `test.xml` file
+
 ### How to test only one task
 
 Create `single_test_pct.bat` in parent directory
 
 You will have to : 
 - change the `TEST_**` variables 
-- change the `include` value of `classfileset` in `test.xml` file
 
 ```bat
 set TEST_CLASS=PCTCompileExt
