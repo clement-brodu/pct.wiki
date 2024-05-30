@@ -1,6 +1,6 @@
 # How to build
 
-Provide a `pct.build.properties` in the parent directory.
+Create a `pct.build.properties` in the parent directory.
 
 ```properties
 DLC10=D:\\Openedge\\OE102B
@@ -9,7 +9,7 @@ DLC11=D:\\Openedge\\OE11.7.19\x86
 DLC12=D:\\Openedge\\OE12.8.2\\x64
 ```
 
-Remove pct in the `%ANT_HOME%/lib`.
+Remove pct in the `%ANT_HOME%/lib` if exists.
 
 Create `build_pct.bat` in parent directory :
 
@@ -29,17 +29,19 @@ ant -Denv.BRANCH_NAME=%curr_bran% -DGIT_COMMIT=%curr_com% -Dpct.release=226 clea
 
 # How to test
 
-```bat
-REM go in PCT dir
-cd pct
+Create `test_pct.bat` in parent directory :
 
-set vDLC=C:\Openedge\OE117
-set PROMSGS=%vDLC%\prolang\eng\promsgs.eng
+```bat
+set TEST_DLC=D:\Openedge\OE12.8.2\x64
+
+set PROMSGS=%TEST_DLC%\prolang\eng\promsgs.eng
 set ANT_OPTS=-Duser.language=en -Duser.country=US -Xmx1G -Xms512m 
 set JAVA_TOOL_OPTIONS=-Duser.language=en -Duser.country=US
 
+cd pct
+
 ant prepare-test
-ant -Duser.language=en -Duser.country=US -D"DLC=%vDLC%" -DPROFILER=true -lib dist/PCT.jar -file tests.xml test
+ant -Duser.language=en -Duser.country=US -D"DLC=%TEST_DLC%" -DPROFILER=true -lib dist/PCT.jar -file tests.xml test
 ```
 
 ### How to test only one task
