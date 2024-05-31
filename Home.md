@@ -60,7 +60,7 @@ set TEST_CLASS=PCTCompileExt
 set TEST_DIR=test27
 set TEST_TARGET=test
 
-set TEST_DLC=D:\Openedge\OE12.8.2_A\x64
+set TEST_DLC=D:\Openedge\OE12.8.2\x64
 
 set PROMSGS=%TEST_DLC%\prolang\eng\promsgs.eng
 set ANT_OPTS=-Duser.language=en -Duser.country=US -Xmx1G -Xms512m 
