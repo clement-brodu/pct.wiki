@@ -24,7 +24,7 @@ REM set variables
 for /f %%i in ('git rev-parse HEAD') do set curr_com=%%i
 for /f %%i in ('git rev-parse --abbrev-ref HEAD') do set curr_bran=%%i
 
-ant -Denv.BRANCH_NAME=%curr_bran% -DGIT_COMMIT=%curr_com% -Dpct.release=226 clean classDoc jar > ../build_pct.log
+call ant -Denv.BRANCH_NAME=%curr_bran% -DGIT_COMMIT=%curr_com% -Dpct.release=226 clean classDoc jar > ../build_pct.log
 ```
 
 # How to test
@@ -40,8 +40,8 @@ set JAVA_TOOL_OPTIONS=-Duser.language=en -Duser.country=US
 
 cd pct
 
-ant prepare-test
-ant -Duser.language=en -Duser.country=US -D"DLC=%TEST_DLC%" -DPROFILER=true -lib dist/PCT.jar -file tests.xml test
+call ant prepare-test
+call ant -Duser.language=en -Duser.country=US -D"DLC=%TEST_DLC%" -DPROFILER=true -lib dist/PCT.jar -file tests.xml test
 ```
 
 To execute only some tests:
