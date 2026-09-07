@@ -6,7 +6,8 @@ Create a `pct.build.properties` in the parent directory.
 DLC10=D:\\Openedge\\OE102B
 #DLC10-64=\\
 DLC11=D:\\Openedge\\OE11.7.19\x86
-DLC12=D:\\Openedge\\OE12.8.2\\x64
+DLC12=D:\\Openedge\\OE12.8.12\\x64
+DLC13=D:\\Openedge\\OE13.0.0\\x64
 ```
 
 Remove pct in the `%ANT_HOME%/lib` if exists.
